@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مرجع الكيمياء العضوية · ثانوية عامة 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    :root {
+      --bg-light: #fbfbf9;
+      --paper: #ffffff;
+      --ink: #1e2535;
+      --primary: #10b981;
+      --primary-light: #34d399;
+      --accent-gold: #f59e0b;
+      --soft-border: #d1e8d0;
+      --muted: #4b6b5a;
+      --glass-bg: rgba(255, 255, 255, 0.65);
+      --dark-bg: #0a1a0e;
+      --dark-paper: #0f1f14;
+      --dark-ink: #e2f8e8;
+      --neon-1: #10b981;
+      --neon-2: #f59e0b;
+      --neon-3: #a78bfa;
+    }
+    body {
+      background: var(--bg-light);
+      color: var(--ink);
+      font-family: 'Cairo', sans-serif;
+      font-size: 17px;
+      line-height: 1.8;
+      overflow-x: hidden;
+      transition: background 0.3s, color 0.3s;
+    }
+    body.dark {
+      --bg-light: #0a1a0e;
+      --paper: #0f1f14;
+      --ink: #e2f8e8;
+      --soft-border: #1a3a22;
+      --muted: #6b9b7a;
+      --glass-bg: rgba(15, 31, 20, 0.7);
+    }
+    h1, h2, h3, h4 { font-family: 'Tajawal', sans-serif; }
+
+    /* ========== Brand Bar ========== */
+    .brand-bar {
+      width: 100%;
+      background: #0d9e6e;
+      padding: 16px 20px 12px;
+      text-align: center;
+      border-bottom: 1px solid rgba(16,185,129,0.25);
+    }
+    .brand-name {
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(26px, 7vw, 54px);
+      font-weight: 900;
+      letter-spacing: 8px;
+      display: inline-block;
+      background: linear-gradient(90deg, #10b981, #34d399, #f59e0b, #a78bfa, #10b981);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: brandShine 4s linear infinite;
+    }
+    .brand-line {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #f59e0b, #10b981, #a78bfa, transparent);
+      margin-top: 10px;
+      animation: lineGlow 2.5s ease-in-out infinite alternate;
+    }
+    @keyframes brandShine {
+      0% { background-position: 0% center; }
+      100% { background-position: 300% center; }
+    }
+    @keyframes lineGlow {
+      from { opacity: 0.4; }
+      to { opacity: 1; }
+    }
+
+    /* ========== الغلاف ========== */
+    .cover {
+      min-height: 85vh;
+      background: linear-gradient(145deg, #040d06 0%, #071a0c 60%, #0d0a1e 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 60px 20px;
+      box-shadow: inset 0 -80px 80px -40px rgba(0,0,0,0.5);
+    }
+    .cover-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 30% 40%, rgba(16,185,129,0.12) 0%, transparent 30%),
+                        radial-gradient(circle at 80% 70%, rgba(167,139,250,0.10) 0%, transparent 40%),
+                        radial-gradient(circle at 60% 20%, rgba(245,158,11,0.08) 0%, transparent 25%);
+    }
+    .cover-badge {
+      border: 1px solid rgba(245,158,11,0.6);
+      padding: 6px 22px;
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: var(--accent-gold);
+      margin-bottom: 30px;
+      font-weight: 600;
+      background: rgba(0,0,0,0.2);
+      backdrop-filter: blur(4px);
+      border-radius: 40px;
+    }
+    .cover-title {
+      font-size: clamp(50px, 12vw, 100px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      text-align: center;
+    }
+    .cover-title .green { color: #34d399; }
+    .cover-title .purple { color: #a78bfa; }
+    .cover-title .gold { color: #fbbf24; }
+    .cover-title .small {
+      font-size: clamp(15px, 3vw, 26px);
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      display: block;
+      letter-spacing: 2px;
+      margin-top: 15px;
+    }
+
+    /* ========== الشريط العلوي ========== */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: #0d9e6e;
+      backdrop-filter: blur(12px);
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--soft-border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .search-wrapper { display: flex; gap: 8px; flex: 2 1 280px; }
+    #searchInput {
+      flex: 1; padding: 10px 18px; border: 2px solid var(--soft-border); border-radius: 60px;
+      font-family: 'Cairo', sans-serif; font-size: 15px; background: var(--paper); color: var(--ink);
+    }
+    #searchInput:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(16,185,129,0.2); }
+    #searchBtn {
+      background: var(--primary); color: white; border: none; border-radius: 60px; padding: 0 22px;
+      font-weight: 700; font-size: 15px; cursor: pointer; transition: 0.2s;
+    }
+    #searchBtn:hover { background: #059669; transform: scale(0.97); }
+    .dark-toggle {
+      background: var(--primary-light); color: #0a1a0e; border: none; border-radius: 60px; padding: 8px 20px;
+      font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px;
+      margin-right: 12px;
+    }
+    .dark-toggle:hover { background: #10b981; color: white; transform: scale(0.97); }
+    .search-results {
+      max-height: 250px; overflow-y: auto; background: var(--paper); border-radius: 24px; margin-top: 8px;
+      padding: 8px; box-shadow: 0 15px 30px -10px rgba(0,0,0,0.1); list-style: none; display: none;
+      position: absolute; width: 100%; z-index: 60;
+    }
+    .search-results li { padding: 10px 16px; border-radius: 40px; cursor: pointer; }
+    .search-results li:hover { background: var(--primary-light); color: #0a1a0e; }
+
+    /* ========== شريط التقدم ========== */
+    .progress-container { width: 100%; height: 5px; background: var(--soft-border); }
+    .progress-bar {
+      height: 5px; background: linear-gradient(90deg, var(--primary), var(--accent-gold), #a78bfa);
+      width: 0%; transition: width 0.1s;
+    }
+
+    /* ========== الفهرس ========== */
+    .toc-wrap { background: var(--dark-bg); padding: 30px 20px; }
+    .toc-title { color: var(--accent-gold); font-weight: 700; letter-spacing: 4px; margin-bottom: 20px; font-size: 18px; text-align: center; }
+    .cards-gallery { display: flex; flex-wrap: wrap; gap: 15px 25px; list-style: none; max-width: 1100px; margin: 0 auto; justify-content: center; }
+    .cards-gallery a {
+      color: #b0d4c4; text-decoration: none; font-size: 16px; font-weight: 600; padding: 10px 20px;
+      border-radius: 60px; background: rgba(255,255,255,0.05); border: 1.5px solid transparent;
+      display: inline-flex; align-items: center; gap: 10px; backdrop-filter: blur(4px); position: relative; overflow: hidden;
+    }
+    .cards-gallery a::before {
+      content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+      background: linear-gradient(45deg, var(--neon-1), var(--neon-2), var(--neon-3), var(--neon-1));
+      background-size: 300% 300%; border-radius: 60px; z-index: -1; opacity: 0; transition: opacity 0.3s;
+      animation: neonMove 3s linear infinite;
+    }
+    .cards-gallery a:hover::before { opacity: 1; }
+    .cards-gallery a:hover { color: white; transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 20px -5px rgba(0,0,0,0.3); }
+    @keyframes neonMove {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 100% 100%; }
+      100% { background-position: 0% 0%; }
+    }
+
+    /* ========== الحاوية الرئيسية ========== */
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+    .chapter { padding: 70px 0 40px; border-bottom: 1px solid var(--soft-border); }
+
+    .chapter-header { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; }
+    .chapter-icon {
+      font-size: 48px; background: var(--glass-bg); width: 80px; height: 80px; border-radius: 30px;
+      display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px);
+      border: 1px solid var(--soft-border); transition: all 0.4s; animation: softPulse 3s infinite; position: relative;
+    }
+    .chapter-icon::before {
+      content: ''; position: absolute; top: -3px; left: -3px; right: -3px; bottom: -3px;
+      background: linear-gradient(45deg, var(--neon-1), var(--neon-2), var(--neon-3));
+      background-size: 200% 200%; border-radius: 33px; z-index: -1; opacity: 0; transition: opacity 0.3s;
+      animation: neonMove 3s linear infinite;
+    }
+    .chapter-icon:hover::before { opacity: 1; }
+    .chapter-icon:hover { transform: rotate(5deg) scale(1.1); border-color: transparent; }
+    @keyframes softPulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(16,185,129,0.2); }
+      50% { box-shadow: 0 0 0 12px rgba(16,185,129,0); }
+    }
+    .chapter-title { font-size: 36px; font-weight: 800; }
+
+    /* ========== بطاقات ========== */
+    .bio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 30px 0; }
+    .bio-card {
+      background: var(--paper); color: var(--ink); border-radius: 32px; padding: 24px;
+      border: 1px solid var(--soft-border); backdrop-filter: blur(8px); position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .bio-card:hover { transform: translateY(-6px); box-shadow: 0 25px 30px -12px rgba(0,0,0,0.15); }
+    .bio-card::before {
+      content: ''; position: absolute; top: -3px; left: -3px; right: -3px; bottom: -3px;
+      background: linear-gradient(45deg, var(--neon-1), var(--neon-2), var(--neon-3), var(--neon-1));
+      background-size: 300% 300%; border-radius: 35px; z-index: -1; opacity: 0; transition: opacity 0.4s;
+      animation: neonMove 3s linear infinite;
+    }
+    .bio-card:hover::before { opacity: 1; }
+    .bio-card h4 { margin-bottom: 10px; color: var(--primary); }
+    .bio-card ul { padding-right: 18px; }
+    .bio-card li { margin-bottom: 4px; }
+
+    .pullquote {
+      border-right: 8px solid var(--primary); padding: 18px 30px; margin: 35px 0;
+      background: rgba(16,185,129,0.06); border-radius: 0 60px 60px 0; font-weight: 600; font-size: 18px;
+    }
+    .table-bio { width: 100%; border-collapse: collapse; margin: 30px 0; background: var(--paper); border-radius: 24px; overflow: hidden; }
+    .table-bio th { background: var(--primary); color: white; padding: 16px 18px; text-align: right; }
+    .table-bio td { padding: 14px 18px; border-bottom: 1px solid var(--soft-border); }
+    .table-bio tr:last-child td { border-bottom: none; }
+    .table-bio tr:nth-child(even) td { background: rgba(16,185,129,0.04); }
+
+    /* ========== قسم الاختبار ========== */
+    .quiz-section {
+      background: var(--paper); border-radius: 40px; padding: 28px 30px; margin: 40px 0;
+      border: 1px solid var(--soft-border); box-shadow: 0 15px 25px -10px rgba(0,0,0,0.05);
+    }
+    .quiz-question { font-weight: 700; margin: 20px 0 10px; }
+    .quiz-options label {
+      display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--bg-light);
+      border-radius: 60px; margin-bottom: 8px; cursor: pointer; transition: 0.2s; border: 1px solid var(--soft-border);
+    }
+    .quiz-options label:hover { background: var(--primary-light); color: #0a1a0e; transform: translateX(-6px); }
+    .quiz-feedback { margin-top: 15px; font-weight: 600; color: var(--primary); font-size: 18px; }
+
+    .ztona-box {
+      background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(167,139,250,0.08));
+      padding: 24px 30px; border-radius: 40px; margin: 30px 0; border-right: 6px solid var(--primary); position: relative;
+      line-height: 2.1;
+    }
+    .ztona-box::before {
+      content: ''; position: absolute; top: -3px; left: -3px; right: -3px; bottom: -3px;
+      background: linear-gradient(45deg, var(--neon-1), var(--neon-2), var(--neon-3));
+      background-size: 200% 200%; border-radius: 43px; z-index: -1; opacity: 0.4; animation: neonMove 3s linear infinite;
+    }
+
+    /* ========== مربع الفورمولا ========== */
+    .formula-box {
+      background: linear-gradient(135deg, #040d06, #071a0c);
+      color: #a7f3d0;
+      padding: 24px 30px;
+      border-radius: 24px;
+      margin: 20px 0;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      border: 1px solid rgba(16,185,129,0.3);
+      box-shadow: 0 0 30px rgba(16,185,129,0.1);
+      direction: ltr;
+    }
+
+    /* ========== الفوتر ========== */
+    .footer-main { background: #020804; border-top: 3px solid var(--accent-gold); padding: 48px 24px 28px; margin-top: 40px; }
+    .footer-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+    .footer-brand-name {
+      font-family: 'Cairo', sans-serif; font-size: 42px; font-weight: 900; letter-spacing: 6px;
+      background: linear-gradient(90deg, #34d399, #fbbf24, #a78bfa, #34d399); background-size: 300% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: brandShine 4s linear infinite; display: inline-block;
+    }
+    .footer-tagline { color: #6b9b7a; margin-bottom: 20px; }
+    .footer-divider { height: 1px; background: linear-gradient(90deg, transparent, #34d399, transparent); margin: 28px 0; }
+    .footer-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+    .footer-btn {
+      background: #0f1f14; color: white; padding: 12px 28px; border-radius: 60px; text-decoration: none;
+      font-weight: 700; display: inline-flex; align-items: center; gap: 10px; transition: 0.3s; border: 1px solid transparent;
+    }
+    .footer-btn:hover { background: var(--primary); transform: translateY(-4px) scale(1.02); border-color: var(--accent-gold); }
+    .footer-copy { color: #6b9b7a; margin-top: 30px; font-size: 14px; }
+
+    /* chapter headers styles */
+    h3 { margin: 40px 0 15px; font-size: 22px; color: var(--ink); }
+    h4 { margin: 25px 0 10px; font-size: 18px; }
+    p { margin-bottom: 12px; }
+    ul { padding-right: 20px; margin-bottom: 12px; }
+    li { margin-bottom: 6px; }
+
+    /* ========== تجاوب ========== 
+    @media (max-width: 640px) {
+      .bio-grid { grid-template-columns: 1fr; }
+      .chapter-title { font-size: 24px; }
+      .cover-title { font-size: clamp(38px, 11vw, 70px); }
+      .quiz-section { padding: 20px 16px; }
+      .ztona-box { padding: 18px 20px; }
+      .top-bar { padding: 10px 14px; }
+      .dark-toggle { padding: 8px 14px; font-size: 13px; }
+      .table-bio { font-size: 14px; }
+      .table-bio th, .table-bio td { padding: 10px 12px; }
+    }
+    @media (max-width: 480px) {
+      .chapter-header { flex-direction: column; align-items: flex-start; }
+      .chapter-icon { width: 60px; height: 60px; font-size: 100px; }
+    }
+*/
+    .custom-header {
+      background-color: #071a0c;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .image-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .rotating-img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #34d399;
+      box-shadow: 0 0 15px #34d399;
+      animation: spin 10s linear infinite;
+      cursor: pointer;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .img-caption { color: #34d399; font-size: 18px; font-weight: bold; }
+    .animated-text {
+      font-size: 35px;
+      background: linear-gradient(to right, #34d399, #f59e0b, #a78bfa, #34d399);
+       background-size: 300% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: bold;
+      display: inline-block;
+      animation: flow-colors 4s linear infinite;
+    }
+    @keyframes flow-colors {
+      0% { background-position: 0% center; }
+      100% { background-position: 300% center; }
+    }
+    
+  </style>
+</head>
+<body>
+
+  <div class="custom-header">
+    <div class="image-group">
+      <img src="https://files.catbox.moe/ishu2f.jpg" class="rotating-img" onclick="playMySound('sound1')">
+      <span class="animated-text"><p style="font-size: 14px;">I am 『 ÄḶ.ḊЁḶṚ 』<p></span>
+    </div>
+    <div style="text-align: center;">
+      <h2 class="animated-text">『 ÄḶ.ḊЁḶṚ 』</h2>
+      <h2 class="animated-text" style="display: block;">&</h2>
+      <h2 class="animated-text">『 Ḷ.Ö.Ṛ.Ḋ 』</h2>
+    </div>
+    <div class="image-group">
+      <img src="https://files.catbox.moe/vhspzu.jpg" class="rotating-img" onclick="playMySound('sound2')">
+      <span class="animated-text"><p style="font-size: 14px;">I am 『 Ḷ.Ö.Ṛ.Ḋ 』<p></span>
+    </div>
+  </div>
+
+  <audio id="sound1" src="https://files.catbox.moe/q48v62.aac"></audio>
+  <audio id="sound2" src="https://files.catbox.moe/q48v62.aac"></audio>
+
+  <div class="cover">
+    <div class="cover-grid"></div>
+    <div class="cover-badge">🌿 مرجع الكيمياء العضوية · ثانوية عامة 2026</div>
+    <h1 class="cover-title">
+      <span class="green">آلَكـــــيَــــــــــــــــــــــــمًـــآء آلَـــعٌـــضـــــــــــــوٌيَـــهّ </span>
+      <hr style="border-color:rgba(255,255,255,0.1);margin:12px 0;">
+      <span class="purple">𝑶𝒓𝒈𝒂𝒏𝒊𝒄 𝑪𝒉𝒆𝒎𝒊𝒔𝒕𝒓𝒚</span>
+      <span class="small">        
+        الهيدروكربونات · المجموعات الوظيفية · نظام IUPAC · الكيمياء العضوية الكاملة
+      </span>
+    </h1>
+  </div>
+
+  <div class="top-bar">
+    <div style="display: flex; flex:1; align-items: center; gap: 10px; flex-wrap: wrap;">
+      <div style="position: relative; flex:3;">
+        <div class="search-wrapper">
+          <input type="text" id="searchInput" placeholder="ابحث عن أي مصطلح... (ألكان، إيثيلين، فينول، إسترات...)" />
+          <button id="searchBtn">🔍 بحث</button>
+        </div>
+        <ul class="search-results" id="searchResults"></ul>
+      </div>
+      <button class="dark-toggle" id="darkModeToggle">🌙 وضع ليلي</button>
+    </div>
+  </div>
+
+  <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+  <div class="toc-wrap">
+    <div class="container">
+      <div class="toc-title">📃 فهرس الأبواب</div>
+      <ul class="cards-gallery">
+        <li><a href="#ch-carbon" style="border-left: 6px solid #34d399;">⚛️ ذرة الكربون وأنواع الروابط</a></li>
+        <li><a href="#ch-hydro" style="border-left: 6px solid #fbbf24;">🛢️ الهيدروكربونات (الألكانات والألكينات والألكاينات)</a></li>
+        <li><a href="#ch-cyclic" style="border-left: 6px solid #a78bfa;">🔄 الهيدروكربونات الحلقية والأروماتية</a></li>
+        <li><a href="#ch-iupac" style="border-left: 6px solid #f97316;">🏷️ نظام التسمية IUPAC والصيغ الكيميائية</a></li>
+        <li><a href="#ch-func" style="border-left: 6px solid #ec4899;">⚗️ المجموعات الوظيفية (الكحولات، الأحماض، الإسترات)</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- ========== الباب الأول: ذرة الكربون ========== -->
+    <section class="chapter" id="ch-carbon">
+      <div class="chapter-header">
+        <div class="chapter-icon">⚛️</div>
+        <h2 class="chapter-title" style="color: #34d399;">الباب الأول · ذرة الكربون وأنواع الروابط</h2>
+      </div>
+
+      <div class="pullquote">
+        🧪 الكيمياء العضوية هي علم تخصص في دراسة مركبات الكربون مع عناصر أخرى. الكربون هو "السر" الذي يجعل الكيمياء العضوية بهذا الثراء — فهي واسعاً من المركبات. لفهمهما معاً، تخيل أن ذرة الكربون هي قطعة "ليجو" (Lego) فريدة جداً يمكن أن تتصل إلى إذا اتصلت بأربع نقاط.
+      </div>
+
+      <h3>📌 1. ذرة الكربون: البطل الرباعي التكافؤ (Tetravalency)</h3>
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>🔬 لماذا 4 روابط؟</h4>
+          <p>في الكيمياء العضوية، الكربون هو المركز لكي تستقر ذرة الكربون، يجب أن يحيط بها <strong>4 روابط تساهمية دائماً</strong>.</p>
+          <p>توزيع الإلكتروني هو (2, 4). هذا يعني أن لديه 4 إلكترونات في غلافه الخارجي. لكي يصل لحالة الاستقرار (قاعدة الثمانية)، يحتاج لمشاركة 4 إلكترونات أخرى مع ذرات ثانية (سواء كربون مثله أو هيدروجين أو غيره).</p>
+        </div>
+        <div class="bio-card">
+          <h4>⛓️ القدرة على بناء "سلاسل" (Catenation)</h4>
+          <p>الكربون لديه قدرة مذهلة لا توجد في أي عنصر آخر، وهي الارتباط بذرات كربون أخرى لتكوين:</p>
+          <ul>
+            <li><strong>سلاسل مستمرة:</strong> ذرات كربون مصفوفة وراء بعضها.</li>
+            <li><strong>سلاسل متفرعة:</strong> سلسلة أساسية خارج منها "فروع" كربونية.</li>
+            <li><strong>حلقات:</strong> ذرات كربون تغلق على نفسها لتكون شكلاً هندسياً (سداسي، خماسي... إلخ).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>📌 2. أنواع الروابط: كيف يوزع الكربون روابطه الأربعة؟</h3>
+      <p>الكربون ذكي؛ إذا لم يجد 4 ذرات مختلفة ليرتبط بها، بدأ في "مضاعفة" الروابط مع ذرة واحدة. وهنا تظهر أنواع الروابط:</p>
+
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>أ) الرابطة الأحادية (Single Bond - σ)</h4>
+          <ul>
+            <li>يرتبط الكربون بـ 4 ذرات مختلفة (مثل 4 ذرات هيدروجين).</li>
+            <li><strong>النوع:</strong> تسمى رابطة سيجما (σ).</li>
+            <li><strong>القوة:</strong> قوية جداً وصعبة الكسر لأن التداخل فيها يكون "بالرأس".</li>
+            <li><strong>الحالة:</strong> المركبات التي تحتوي عليها فقط تسمى <strong>"مشبعة" (Saturated)</strong> لأن الكربون "شبعان" روابط ولا يحتاج لإضافة ذرات أخرى.</li>
+          </ul>
+        </div>
+        <div class="bio-card">
+          <h4>ب) الرابطة الثنائية (Double Bond - σ + π)</h4>
+          <ul>
+            <li>يرتبط الكربون بذرتين برابطة أحادية، ومع ذرة ثالثة برابطة مزدوجة.</li>
+            <li><strong>النوع:</strong> تتكون من رابطة سيجما (σ) قوية ورابطة ثانية تسمى باي (π).</li>
+            <li><strong>القوة:</strong> الرابطة (π) أضعف من (σ) لأن التداخل فيها يكون "بالجنب".</li>
+            <li><strong>الحالة:</strong> تسمى <strong>"غير مشبعة" (Unsaturated)</strong> لأننا لا نستطيع كسر الرابطة (π) الضعيفة وإضافة ذرات جديدة للمركب.</li>
+          </ul>
+        </div>
+        <div class="bio-card">
+          <h4>ج) الرابطة الثلاثية (Triple Bond - σ + 2π)</h4>
+          <ul>
+            <li>يرتبط الكربون بذرة واحدة أحادية، ومع ذرة أخرى برابطة ثلاثية.</li>
+            <li><strong>النوع:</strong> تتكون من رابطة سيجما (σ) واحدة وباي (π) اثنتين.</li>
+            <li><strong>القوة:</strong> الرابطان الثلاثيتان (π) ضعيفتان جداً، مما يجعل هذه المركبات نشطة كيميائياً جداً (مثل غاز الأسيتيلين المستخدم في اللحام).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pullquote" style="border-color:#f59e0b;">
+        💡 <strong>كيف نربط رقم 1 و2 مع بعض؟</strong><br>
+        دائماً وأنت ترسم أي مركب عضوي، عند كل جور ذرة كربون يجب أن تحيط بها 4 روابط تساهمية:<br>
+        1. إذا وجدتها <strong>4 روابط أحادية</strong> → الشكل يكون "هرمي الأوجه".<br>
+        2. إذا وجدت رابطة ثنائية وارابطتين أحاديتين (المجموع 4) → الشكل يكون "مسطح".<br>
+        3. إذا وجدت رابطة ثلاثية وارابطة أحادية أحادية (المجموع 4) → الشكل يكون "خطي".<br>
+        تذكر دائماً: الكربون لا يرضى بأقل من 4 روابط. إذا وجدت كربون حوله 3 أو 5 روابط، فاعلم أن هناك "Error" في الكود الكيميائي الخاص بك!
+      </div>
+
+      <div class="quiz-section">
+        <h3>📋 اختبر نفسك – ذرة الكربون والروابط (5 أسئلة)</h3>
+        <div id="quiz0"></div>
+        <button class="dark-toggle" id="checkQuiz0" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+        <div id="quiz0Feedback" class="quiz-feedback"></div>
+      </div>
+    </section>
+
+    <!-- ========== الباب الثاني: الهيدروكربونات ========== -->
+    <section class="chapter" id="ch-hydro">
+      <div class="chapter-header">
+        <div class="chapter-icon">🛢️</div>
+        <h2 class="chapter-title" style="color: #fbbf24;">الباب الثاني · الهيدروكربونات (عائلات المركبات العضوية)</h2>
+      </div>
+
+      <div class="pullquote">
+        🛢️ الهيدروكربونات هي أبسط أنواع المركبات العضوية، واسمها يعني أنها تتكون فقط من (هيدروجين + كربون). الفئة تقسم إلى عائلتين كبيرتين.
+      </div>
+
+      <h3>📌 أولاً: الهيدروكربونات الألفاتية (الدهنية)</h3>
+      <p>وهي سلاسل (مفتوحة أو حلقية) وتنقسم حسب نوع الرابطة إلى:</p>
+
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>1. الألكانات (Alkanes)</h4>
+          <ul>
+            <li><strong>الرابطة:</strong> جميعها روابط أحادية (سيجما) قوية.</li>
+            <li><strong>الحالة:</strong> مشبعة (هشة كيميائياً نسبياً).</li>
+            <li><strong>القانون العام:</strong> CₙH₂ₙ₊₂ (لو عندك n كربون، يكون عندك 6 هيدروجين).</li>
+            <li><strong>مثال:</strong> الميثان CH₄ (غاز البوتاجاز).</li>
+          </ul>
+        </div>
+        <div class="bio-card">
+          <h4>2. الألكينات (Alkenes)</h4>
+          <ul>
+            <li><strong>الرابطة:</strong> تحتوي على رابطة ثنائية على الأقل (سيجما + باي).</li>
+            <li><strong>الحالة:</strong> غير مشبعة (نشطة كيميائياً).</li>
+            <li><strong>القانون العام:</strong> CₙH₂ₙ</li>
+            <li><strong>مثال:</strong> الإيثين C₂H₄</li>
+          </ul>
+        </div>
+        <div class="bio-card">
+          <h4>3. الألكاينات (Alkynes)</h4>
+          <ul>
+            <li><strong>الرابطة:</strong> تحتوي على رابطة ثلاثية واحدة على الأقل (ثلاثية).</li>
+            <li><strong>الحالة:</strong> غير مشبعة جداً.</li>
+            <li><strong>القانون العام:</strong> CₙH₂ₙ₋₂</li>
+            <li><strong>مثال:</strong> الإيثاين (الأسيتيلين) C₂H₂</li>
+          </ul>
+        </div>
+        <div class="bio-card">
+          <h4>ثانياً: الهيدروكربونات الأروماتية (العطرية)</h4>
+          <p>وهي مركبات حلقية تتميز برائحة خاصة واستقرار كيميائي كبير جداً بسبب تبادل الروابط الأحادية والثنائية داخل الحلقة.</p>
+          <ul>
+            <li><strong>أشهر مثال:</strong> حلقة البنزين C₆H₆</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>📌 الألكانات بالتفصيل</h3>
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>🔥 الميثان (CH₄): غاز البوتاجاز</h4>
+          <p>هو أبسط مركب عضوي على الإطلاق، ويسمى "غاز المستنقعات" لأنه يخرج منها نتيجة تحلل المواد العضوية.</p>
+          <h4>تحضيره في المختبر:</h4>
+          <p>تحضر غاز الميثان من تسخين أسيتات الصوديوم اللامائية مع الصودا الكاوية (خليط من الصودا الكاوية والجير الحي):</p>
+          <div class="formula-box" style="font-size:15px;">CH₃COONa + NaOH → CH₄ + Na₂CO₃</div>
+          <p><strong>وظيفة الجير الحي (CaO):</strong> لا يدخل في التفاعل، لكنه يعمل كـ "صهاري" لخفض درجة انصهار الخليط.</p>
+        </div>
+        <div class="bio-card">
+          <h4>⚗️ التفاعلات الكيميائية للألكانات</h4>
+          <p>بما أن روابطها قوية، فهي لا تتفاعل بـ "الإضافة"، بل تتفاعل بـ "الاستبدال" أو "الاحتراق".</p>
+          <ul>
+            <li><strong>الاحتراق (Combustion):</strong> تشتعل الألكانات في الهواء وتنتج دائماً ثاني أكسيد كربون وبخار ماء وطاقة حرارية عالية.</li>
+            <li><strong>التفاعل مع الهالوجينات (Halogenation):</strong> هذا التفاعل هو "نجم الامتحانات"، ويحدث في وجود الأشعة فوق البنفسجية (UV).</li>
+          </ul>
+        </div>
+      </div>
+
+      <table class="table-bio">
+        <tr><th>الخطوة</th><th>المعادلة</th><th>الناتج</th></tr>
+        <tr><td>1 (أولى ميثان)</td><td>CH₄ + Cl₂ → CH₃Cl + HCl</td><td>كلوروميثان – مخدر قديم</td></tr>
+        <tr><td>2 (ثاني ميثان)</td><td>CH₃Cl + Cl₂ → CH₂Cl₂ + HCl</td><td>ثنائي كلوروميثان</td></tr>
+        <tr><td>3 (ثالث ميثان)</td><td>CH₂Cl₂ + Cl₂ → CHCl₃ + HCl</td><td>الكلوروفورم – مخدر قديم</td></tr>
+        <tr><td>4 (رابع كلوريد)</td><td>CHCl₃ + Cl₂ → CCl₄ + HCl</td><td>رابع كلوريد الكربون – منظف جاف</td></tr>
+      </table>
+
+      <h3>📌 الألكينات بالتفصيل</h3>
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>🌿 الإيثين (C₂H₄): غاز الإيثيلين</h4>
+          <p>هو أبسط ألكين، ويحضر من الميثر عن طريق نزع الماء من الإيثانول.</p>
+          <h4>تحضيره في المختبر:</h4>
+          <p>يتم بتسخين الإيثانول مع حمض الكبريتيك المركز (H₂SO₄) عند درجة حرارة 180°C. التفاعل يتم على خطوتين:</p>
+          <div class="formula-box" style="font-size:14px;">C₂H₅OH → C₂H₄ + H₂O (عند 180°C مع H₂SO₄)</div>
+        </div>
+        <div class="bio-card">
+          <h4>⚗️ التفاعلات الكيميائية للألكينات (تفاعلات الإضافة)</h4>
+          <p>بما أن الألكين لديه رابطة (π) ضعيفة، فهو يتفاعل بالـ "الإضافة" (Addition). تخيل أن الرابطة (π) هي "دراعين" يفتحهما الألكين لاستقبال ذرات جديدة "دراعين" جديدة للمركب.</p>
+          <ul>
+            <li><strong>الهدرجة (Hydrogenation):</strong> إضافة الهيدروجين في وجود عامل حفاز (نيكل أو بلاتين) لتحويل الألكين إلى ألكان. (تُستخدم في صناعة السمن من الزيوت)</li>
+            <li><strong>الهلجنة (Halogenation):</strong> إضافة الهالوجين (مثل برومين Br₂). هذا التفاعل يستخدم للكشف عن عدم التشبع لأن البروم الأحمر يختفي فوراً.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>➕ إضافة الأحماض الهالوجينية (مثل HBr) – قاعدة ماركوفنيكوف</h4>
+          <p>تخضع هذه الإضافة لقاعدة ماركوفنيكوف في المرحلة الثانية، مما يؤدي إلى تكون ذرتي الهالوجين على نفس ذرة الكربون.</p>
+        </div>
+        <div class="bio-card">
+          <h4>💧 الهدرة الحفزية</h4>
+          <p>إضافة الماء في وجود عامل حفاز (H₂SO₄/HgSO₄). الذي يعيد ترتيب الذراع الفينايل) لكي يعطي الأستالدهيد إذا كان الألكين الخليل، أو اختزاله يعطي كحول إيثيلي.</p>
+          <p><strong>لماذا مهم؟</strong> لأن الأسيتالدهيد يمكن اكتساله ليعطي الخليل أو اختزاله يعطي كحول إيثيلي.</p>
+        </div>
+        <div class="bio-card">
+          <h4>🔬 اختبار بايير (Baeyer Test)</h4>
+          <p>تفاعل الإيثين مع محلول برمنجنات البوتاسيوم في وسط قلوي، ويتحول المحلول البنفسجي يتحول إلى إيثيلين جلايكول (مانع تجمد الماء في مبردات السيارات).</p>
+        </div>
+        <div class="bio-card">
+          <h4>🏭 البلمرة (Polymerization)</h4>
+          <p>هي تجميع آلاف الجزيئات الصغيرة (Monomers) لتكوين جزيء عملاق (Polymer).</p>
+          <ul>
+            <li><strong>بولي إيثيلين (P.E):</strong> يستخدم في الأكياس والبلاستيك.</li>
+            <li><strong>بولي بروبيلين (P.P):</strong> يستخدم في السجاد والمفروشات.</li>
+            <li><strong>بولي فينيل كلوريد (P.V.C):</strong> يستخدم في مواسير الصرف الصحي.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>📌 الألكاينات بالتفصيل</h3>
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>🔥 الإيثاين (الأسيتيلين) C₂H₂</h4>
+          <p>هو العضو الأول والأشهر في هذه السلسلة.</p>
+          <h4>1. تحضيره في الصناعة (الميعان):</h4>
+          <p>يتم من الغاز الطبيعي (الميعان) بتسخينه لدرجة حرارة أعلى من 1500°C ثم التبريد السريع.</p>
+          <div class="formula-box" style="font-size:14px;">2CH₄ → C₂H₂ + 3H₂ (أعلى من 1500°C)</div>
+          <h4>2. تحضيره في المختبر:</h4>
+          <p>يتم بتقطيع الماء على كربيد الكالسيوم (CaC₂):</p>
+          <div class="formula-box" style="font-size:14px;">CaC₂ + 2H₂O → C₂H₂ + Ca(OH)₂</div>
+        </div>
+        <div class="bio-card">
+          <h4>⚗️ التفاعلات الكيميائية للألكاينات</h4>
+          <p>بما أن لديها رابطتين (π) أضعف، فإن الإضافة تتم على مرحلتين:</p>
+          <ul>
+            <li><strong>الهدرجة (Hydrogenation):</strong> إضافة الهيدروجين → المرحلة 1: يتحول الإيثاين إلى إيثين (ألكين). المرحلة 2: يتحول الإيثين إلى إيثان (ألكان).</li>
+            <li><strong>الهلجنة (Halogenation):</strong> تتفاعل مع CCl₄ في وجود البروم المذاب باللون الأحمر الذي يختفي فوراً.</li>
+            <li><strong>إضافة الأحماض الهالوجينية (HBr):</strong> المرحلة 1: يتكون 1-2,1-ثنائي برومو إيثان. المرحلة 2: يتكون 2,2,1,1-رباعي برومو إيثان.</li>
+            <li><strong>الهدرة الحفزية:</strong> إضافة الماء في وجود عامل حفاز (H₂SO₄/HgSO₄). ينتج الأسيتالدهيد (الإيثانال) وهو مهم لأنه يمكن اكتساله ليعطي الخليل أو اختزاله يعطي كحول إيثيلي.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>🔥 احتراق الأسيتيلين</h4>
+          <p>احتراق الإيثاين يعتمد على كمية الأكسجين:</p>
+          <ul>
+            <li><strong>أكسجين محدود:</strong> يحترق بلهب مدخن (الكربون الذي لم يكمل احتراقه). وهو المُستخدم!</li>
+            <li><strong>وفرة من الأكسجين:</strong> "الأوكسي أسيتيلين" الذي تصل حرارته إلى 3000°C، وهو المستخدم في قطع ولحام المعادن.</li>
+          </ul>
+        </div>
+        <div class="bio-card">
+          <h4>💼 الأهمية الاقتصادية</h4>
+          <ul>
+            <li>صناعة البلاستيك والمطاط الصناعي.</li>
+            <li>إنتاج حمض الخليل والكحول الإيثيلي والألياف الصناعية.</li>
+          </ul>
+          <p><strong>الخلاصة ما بين الألكاينات:</strong> الألكاينات "كريمة" جداً — روابطها القوية هي "أكرمية" لأنها دائماً جاهزتين للكسر، والإضافة هو شيء (إضافة)، وبالطبع هيدروجين عند تدفق (إيضاعة) وتتفاعل دائماً بشيء غيره (استبدال).</p>
+        </div>
+      </div>
+
+      <div class="ztona-box">
+        <strong>🛢️ زتونة الهيدروكربونات (حفظ سريع):</strong><br>
+        • الألكانات: CₙH₂ₙ₊₂ — مشبعة — روابط σ فقط — تفاعل: استبدال + احتراق.<br>
+        • الألكينات: CₙH₂ₙ — غير مشبعة — رابطة مزدوجة (σ + π) — تفاعل: إضافة (البروم يختفي ← دليل على عدم التشبع).<br>
+        • الألكاينات: CₙH₂ₙ₋₂ — شديدة عدم التشبع — رابطة ثلاثية (σ + 2π) — تفاعل: إضافة على مرحلتين.<br>
+        • الميثان: تحضير في المختبر = أسيتات الصوديوم + NaOH + CaO بالحرارة.<br>
+        • الأسيتيلين: تحضير في المختبر = CaC₂ + H₂O. في الصناعة = تحليل حراري للميثان فوق 1500°C.<br>
+        • البلمرة: ألكينات فقط. إيثيلين = كيس بلاستيك. PVC = مواسير. PP = سجاد.
+      </div>
+
+      <div class="quiz-section">
+        <h3>📋 اختبر نفسك – الهيدروكربونات (10 أسئلة)</h3>
+        <div id="quiz1"></div>
+        <button class="dark-toggle" id="checkQuiz1" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+        <div id="quiz1Feedback" class="quiz-feedback"></div>
+      </div>
+    </section>
+
+    <!-- ========== الباب الثالث: الحلقية والأروماتية ========== -->
+    <section class="chapter" id="ch-cyclic">
+      <div class="chapter-header">
+        <div class="chapter-icon">🔄</div>
+        <h2 class="chapter-title" style="color: #a78bfa;">الباب الثالث · الهيدروكربونات الحلقية والأروماتية</h2>
+      </div>
+
+      <div class="pullquote">
+        🔄 الهيدروكربونات الحلقية هي التي تأخذ شكل حلقات إلى نوعين. والتركيز الأكبر هنا على الهيدروكربونات الأروماتية (العطرية) وأهمها البنزين العطري.
+      </div>
+
+      <h3>📌 أولاً: الألكانات الحلقية (Cycloalkanes)</h3>
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>🔄 تعريف</h4>
+          <p>هي مركبات تتكون من (نفس روابط أحادية) ووصيغها العامة C_nH₂ₙ (نفس الألكينات لكنها حلقية).</p>
+          <ul>
+            <li><strong>أمثلة:</strong> البروبان الحلقي (C₃H₆)، البيوتان الحلقي (C₄H₈).</li>
+            <li><strong>النشاط:</strong> كلما صغرت الزاوية بين الروابط، زاد النشاط. البروبان الحلقي نشط جداً لأن الزاوية الحلقي تقترب من 60°، بينما الهكسان الحلقي مستقر لأن الزاوية تقترب من 109.5°.</li>
+          </ul>
+        </div>
+        <div class="bio-card">
+          <h4>🔄 أمثلة</h4>
+          <ul>
+            <li>البروبان الحلقي (C₃H₆)</li>
+            <li>البيوتان الحلقي (C₄H₈)</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>📌 ثانياً: الهيدروكربونات الأروماتية (العطرية)</h3>
+      <p>تتميز برائحة عطرية وتحتوي على حلقة بنزين واحدة على الأقل.</p>
+
+      <h4>1. البنزين العطري (C₆H₆)</h4>
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>🔬 تعريف</h4>
+          <p>هو "ملك" الأروماتية. اكتشفه العالم كيكولي، وشكله سداسية تتناوب فيها الروابط الأحادية والثنائية والإلكترونات فيه غير متمركزة، والإلكترونات في غير متمركزة (مما يمنحه استقراراً خاصاً).</p>
+        </div>
+        <div class="bio-card">
+          <h4>🏭 تحضير البنزين</h4>
+          <ul>
+            <li><strong>في الصناعة:</strong> من قطران الفحم (بالتقطير التجزيئي) أو من المشتقات البترولية (إعادة التشكيل الحفزي للهكسان العادي).</li>
+            <li><strong>في المختبر:</strong> التقطير التجاف لبنزوات الصوديوم مع الصودا الكاوية.</li>
+          </ul>
+          <div class="formula-box" style="font-size:13px;">C₆H₅COONa + NaOH → C₆H₆ + Na₂CO₃</div>
+        </div>
+      </div>
+
+      <h4>3. التفاعلات الكيميائية للبنزين</h4>
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>البنزين "محير" يتفاعل بالإضافة (بصعوبة) وبالاستبدال (بسهولة).</h4>
+          <h4>أ) تفاعلات الاستبدال (الأهم)</h4>
+          <ul>
+            <li><strong>الهلجنة:</strong> تفاعل البنزين مع الكلور في وجود FeCl₃ يعطي كلوروبنزين.</li>
+            <li><strong>النترة:</strong> تفاعله مع حمض النتريك (HNO₃) يعطي النيتروبنزين.</li>
+            <li><strong>الألكلة (تفاعل فريدل - كرافت):</strong> تفاعل البنزين مع هاليد الألكيل (مثل CH₃Cl) يعطي التولوين.</li>
+            <li><strong>السلفنة:</strong> تفاعله مع حمض الكبريتيك المركز يعطي حمض بنزين سلفونيك (أساس المنظفات الصناعية).</li>
+          </ul>
+        </div>
+        <div class="bio-card">
+          <h4>4. المنظفات الصناعية</h4>
+          <p>المنظف عبارة عن جزئ من جزئين: "رأس" محب للماء (قطبي) و"ذيل" كاره للماء (ألكيل سلسلة كربونية).</p>
+          <p><strong>طريقة العمل:</strong> الذيل يلتصق بالدهون والقذارات الدهنية، والرأس يتجذب نحو الماء، وعند الدوران والاحتكاك تنزع القذارة مع البقعة.</p>
+          <h4>5. مادة الـ TNT (ثلاثي نيتروتولوين)</h4>
+          <p>تنتج من نترة التولوين، وهي مادة متفجرة شديدة القوة لأنها تحتوي على وقودها الذاتي (الكربون) ومادتها المؤكسدة (الأكسجين).</p>
+        </div>
+      </div>
+
+      <div class="ztona-box">
+        <strong>🔄 زتونة الهيدروكربونات الحلقية:</strong><br>
+        • بانتهاء البنزين، تكون أتقنت ملف الـ "الهيدروكربونات" بالكامل (سواء كانت سلاسل مفتوحة أو حلقات).<br>
+        • فإذن من سيتحدث عن "مشتقات الهيدروكربونات"، وهي المركبات التي تحتوي على كربون وهيدروجين <strong>وذرات أخرى</strong>.<br>
+        • ذكر يا "ديلر"، أن الكربون ولهب (الإطاري)، القاعدة في الكيمياء العضوية بالنسبة له إلكترونات (π) دائماً جاهزة للكسر، وتفاعلاته الأكثر شيوعة للألكانات هي (الاستبدال).<br>
+        • البنزين: الاستبدال هو الأهم. إضافة الكلور مع FeCl₃ = استبدال.<br>
+        • TNT من التولوين (بنزين + CH₃) ← نترة ثلاثية.
+      </div>
+
+      <div class="quiz-section">
+        <h3>📋 اختبر نفسك – الهيدروكربونات الحلقية والبنزين (5 أسئلة)</h3>
+        <div id="quiz2"></div>
+        <button class="dark-toggle" id="checkQuiz2" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+        <div id="quiz2Feedback" class="quiz-feedback"></div>
+      </div>
+    </section>
+
+    <!-- ========== الباب الرابع: IUPAC ========== -->
+    <section class="chapter" id="ch-iupac">
+      <div class="chapter-header">
+        <div class="chapter-icon">🏷️</div>
+        <h2 class="chapter-title" style="color: #f97316;">الباب الرابع · نظام التسمية IUPAC والصيغ الكيميائية</h2>
+      </div>
+
+      <div class="pullquote">
+        🏷️ وصلنا الآن لجزء مهم في الكيمياء العضوية، وهو "الشكرة" الذي يجعلك تتعامل معها كما كنت تتعامل مع الأسماء "لها" أو "شفرة". شرح نظام التسمية (IUPAC) والصيغ الكيميائية مرتبة بيانات لتبسيل الأمور.
+      </div>
+
+      <h3>📌 5. نظام التسمية (IUPAC): كيف تمنح المركب "بطاقة شخصية"؟</h3>
+      <p>بدلاً من حفظ أسماء مثل "لا توجد" أو "قلة" أو "شفرة"، شرح نظام الاتحاد الدولي للكيمياء (IUPAC) قواعد تجعلك تسمي أي مركب كيميائي من اسمه فقط. الاسم يتكون من 3 أجزاء:</p>
+
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>أ) البادئة (عدد ذرات الكربون)</h4>
+          <p>هذا هو "الجدول الذهبي" الذي يجب أن تحفظه كاسمك:</p>
+          <table class="table-bio" style="margin:10px 0; font-size:15px;">
+            <tr><th>العدد</th><th>البادئة</th><th>العدد</th><th>البادئة</th></tr>
+            <tr><td>1 كربون</td><td>Meth (ميث)</td><td>6 كربون</td><td>Hex (هيكس)</td></tr>
+            <tr><td>2 كربون</td><td>Eth (إيث)</td><td>7 كربون</td><td>Hept (هيبت)</td></tr>
+            <tr><td>3 كربون</td><td>Prop (بروب)</td><td>8 كربون</td><td>Oct (أوكت)</td></tr>
+            <tr><td>4 كربون</td><td>But (بيوت)</td><td>9 كربون</td><td>Non (نون)</td></tr>
+            <tr><td>5 كربون</td><td>Pent (بينت)</td><td>10 كربون</td><td>Dec (ديك)</td></tr>
+          </table>
+        </div>
+        <div class="bio-card">
+          <h4>ب) الخاتمة (نوع العائلة)</h4>
+          <p>تضيفها البادئة لتعرف نوع الروابط:</p>
+          <ul>
+            <li>إذا كانت الروابط أحادية نضيف: <strong>-ان</strong> (ميثان، إيثان).</li>
+            <li>إذا كانت رابطة ثنائية نضيف: <strong>-ين</strong> (إيثين، بروبيلين).</li>
+            <li>إذا كانت رابطة ثلاثية نضيف: <strong>-اين</strong> (إيثاين، بروباين).</li>
+          </ul>
+          <h4>ج) الترقيم والفروع</h4>
+          <p>إذا كان هناك هناك "فرع" خارج من السلسلة (مثل مجموعة ميثيل −CH₃)، يجب أن نعطيها رقماً أقرب من الطرف الأقرب من الفرع للمركب:</p>
+          <ul>
+            <li>مثال: 2-ميثيل بيوتان (يعني سلسلة فيها 4 كربون، وذرة الكربون رقم 2 يوجد فرع ميثيل).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>📌 6. الصيغ الكيميائية: كيف نكتب "كود" المركب؟</h3>
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>أ) الصيغة الجزيئية (Molecular Formula)</h4>
+          <p>تخبرك بالعدد والنوع فقط، لكنها "عمياء" لا تخبرك كيف ترتبط الذرات.</p>
+          <div class="formula-box" style="font-size:16px;">مثال: C₂H₆O (هل هذا كحول أم إيثر؟ لا تعرف!)</div>
+        </div>
+        <div class="bio-card">
+          <h4>ب) الصيغة البنائية (Structural Formula)</h4>
+          <p>هي "الخريطة" التي توضح طريقة ارتباط الذرات ونوع الروابط. هي التي تميز بين المركبات التي لها نفس الصيغة الجزيئية.</p>
+          <div class="formula-box" style="font-size:14px;">مثال: CH₃−CH₂−OH (كحول إيثيلي) ← صيغة بنائية واضحة</div>
+        </div>
+        <div class="bio-card">
+          <h4>ج) الصيغة الأولية (Empirical Formula)</h4>
+          <p>هي أبسط نسبة للذرات في المركب.</p>
+          <ul>
+            <li>مثال: الإيثين C₂H₄، صيغته الأولية هي CH₂ (قسمنا على 2).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4>🔗 الربط بين التسمية والصيغ (تطبيق عملي):</h4>
+      <div class="bio-card" style="max-width:700px; margin: 20px auto;">
+        <p>تخيل أمامنا المركب: CH₃ − CH₂ − CH₃</p>
+        <ul>
+          <li><strong>1. الصيغة الجزيئية:</strong> C₃H₈.</li>
+          <li><strong>2. تحديد أطول سلسلة:</strong> تعد ذرات الكربون = 3 كربون.</li>
+          <li><strong>3. اختيار البادئة:</strong> 3 كربون تعني "بروب".</li>
+          <li><strong>4. تحديد الخاتمة:</strong> الروابط كلها أحادية، إذن نضيف "-ان".</li>
+          <li><strong>5. الاسم النهائي:</strong> بروبان.</li>
+        </ul>
+      </div>
+
+      <div class="pullquote" style="border-color:#f59e0b;">
+        🎉 <strong>تريك "الأيزومير" (المتشابهة الصيغة الجزيئية):</strong><br>
+        هذا نقل طارئاً جداً! قد لا يكون لديك مركبان مختلفان يحملان نفس الصيغة الجزيئية (C₄H₁₀ مثلاً). هذه تسمى "أيزومرية"، وهي موضوع مهم جداً في الكيمياء العضوية. رغم أن العدد نفس الذرات، إلا أن ترتيبها يختلف. رقم ذرة الكربون رقم 2 يوجد فرع... وهكذا تنشأ مركبات مختلفة تماماً رغم أن لها نفس الصيغة الجزيئية!<br>
+        هذه هي القواعد الأساسية، لكن تذكر: الكيمياء العضوية ليست مجرد حفظ القواعد، بل تجرب أيضاً تسمية مركب بنفسك في الكود الكيميائي لديك هل تعرف كيف تسمي أي استيابيليات؟
+      </div>
+
+      <div class="quiz-section">
+        <h3>📋 اختبر نفسك – IUPAC والصيغ الكيميائية (5 أسئلة)</h3>
+        <div id="quiz3"></div>
+        <button class="dark-toggle" id="checkQuiz3" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+        <div id="quiz3Feedback" class="quiz-feedback"></div>
+      </div>
+    </section>
+
+    <!-- ========== الباب الخامس: المجموعات الوظيفية ========== -->
+    <section class="chapter" id="ch-func">
+      <div class="chapter-header">
+        <div class="chapter-icon">⚗️</div>
+        <h2 class="chapter-title" style="color: #ec4899;">الباب الخامس · المجموعات الوظيفية</h2>
+      </div>
+
+      <div class="pullquote">
+        ⚗️ تخيل أن الهيدروكربون هو "هيكل السيارة"، فإن المجموعة الوظيفية هي "المحرك" الذي يحدد كيف تسير. هذه المجموعات الصغيرة مرتبطة بسلسلة الكربون هي المسؤولة الكاملة عن الخواص الكيميائية للمركب العضوي.
+      </div>
+
+      <h3>📌 أهم المجموعات الوظيفية</h3>
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>أ) الكحولات (Alcohols)</h4>
+          <ul>
+            <li><strong>المجموعة الوظيفية:</strong> الهيدروكسيل (−OH).</li>
+            <li><strong>الصيغة:</strong> R − OH (حيث R هي سلسلة الكربون).</li>
+            <li><strong>مثال:</strong> الإيثانول (الكحول الطبي): CH₃CH₂OH.</li>
+          </ul>
+        </div>
+        <div class="bio-card">
+          <h4>ب) الأحماض الكربوكسيلية (Carboxylic Acids)</h4>
+          <ul>
+            <li><strong>المجموعة الوظيفية:</strong> الكربوكسيل (−COOH).</li>
+            <li><strong>القوة:</strong> هي التي تعطي للمركب الصفة الحامضة.</li>
+            <li><strong>مثال:</strong> حمض الخليل (حمض الأسيتيك): CH₃COOH.</li>
+          </ul>
+        </div>
+        <div class="bio-card">
+          <h4>ج) الألدهيدات والكيتونات (Carbonyl Compounds)</h4>
+          <p>كلاهما يحتوي على المجموعة الكربونيل (C=O). الفرق في المكان:</p>
+          <ul>
+            <li><strong>الألدهيدات:</strong> مجموعة الـ (C = O) تكون في "طرف" السلسلة (مثل الفورمالدهيد − CHO).</li>
+            <li><strong>الكيتونات:</strong> مجموعة الـ (C = O) تكون في "وسط" السلسلة (مثل الأسيتون).</li>
+          </ul>
+        </div>
+        <div class="bio-card">
+          <h4>د) الإسترات (Esters)</h4>
+          <ul>
+            <li><strong>المجموعة الوظيفية:</strong> (−COOR).</li>
+            <li><strong>الميزة:</strong> هي المسؤولة عن الروائح الطيبة في الفواكه والزهور.</li>
+            <li><strong>تنتج من:</strong> تفاعل الحمض الكربوكسيلي مع كحول (حمض + كحول → إستر + ماء).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>📌 الكحولات بالتفصيل</h3>
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>1. تصنيف الكحولات (Classification)</h4>
+          <p>هذا الجزء هو "مفتاح" فهم تفاعلات الكحولات، وتصنفها بطريقتين:</p>
+          <h4>أ) حسب عدد مجموعات الهيدروكسيل:</h4>
+          <ul>
+            <li><strong>1.أحادية الهيدروكسيل:</strong> تحتوي على مجموعة (OH−) واحدة (مثل الإيثانول).</li>
+            <li><strong>2.ثنائية الهيدروكسيل:</strong> تحتوي على مجموعتين (OH−) وتسمى "جلايكول" (مثل الإيثيلين جلايكول).</li>
+            <li><strong>3.ثلاثية الهيدروكسيل:</strong> تحتوي على 3 مجموعات (OH−) (مثل الجليسرول).</li>
+            <li><strong>4.عديدة الهيدروكسيل:</strong> تحتوي على أكثر من 3 مجموعات (مثل السوربيتول).</li>
+          </ul>
+        </div>
+        <div class="bio-card">
+          <h4>ب) حسب نوع ذرة الكربون المرتبطة بـ (OH−) (مهم جداً للأكسدة)</h4>
+          <ul>
+            <li><strong>كحول أولي (1°):</strong> ذرة الكربون المرتبطة بـ (−OH) ترتبط بذرة كربون واحدة فقط (أو لا ترتبط بكربون كالميثانول).</li>
+            <li><strong>كحول ثانوي (2°):</strong> ذرة الكربون المرتبطة بـ (−OH) ترتبط بذرتي كربون.</li>
+            <li><strong>كحول ثالثي (3°):</strong> ذرة الكربون المرتبطة بـ (−OH) ترتبط بثلاث ذرات كربون.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4>2. تحضير الإيثانول (C₂H₅OH)</h4>
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>🍺 1. التخمر الكحولي</h4>
+          <p>من السكريات (مثل المولاس) أو النشوية، باستخدام إنزيم "الزيماز" الذي تفرزه الخميرة التي تفرزه الخميرة التي تفرزه الخميرة.</p>
+        </div>
+        <div class="bio-card">
+          <h4>⚗️ 2. الهدرة الحفزية للإيثين</h4>
+          <p>إضافة الماء للإيثيلين في وجود حمض الكبريتيك المركز (H₂SO₄) عند 110°C (وهذه الطريقة الشائعة في الدول البترولية).</p>
+          <div class="formula-box" style="font-size:14px;">C₂H₄ + H₂O → C₂H₅OH (مع H₂SO₄/110°C)</div>
+        </div>
+      </div>
+
+      <h4>3. الخواص الكيميائية (تفاعلات الكحولات)</h4>
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>أ) تفاعلات خاصة ببذرة الهيدروكسيل:</h4>
+          <ul>
+            <li><strong>الحامضية الضعيفة:</strong> الكحولات لكنها ضعيفة جداً ضعيفة جداً بحامضيتها أن تظهر حامضية ضعيفة مع الفلزات النشطة مثل الصوديوم لتكوين غاز الهيدروجين والأكسيد الكحولي.</li>
+            <li><strong>تكوين الإستر (القسطرة):</strong> تفاعل الكحول مع حمض كربوكسيلي يعطي إستر + ماء.</li>
+          </ul>
+          <div class="formula-box" style="font-size:13px;">Acid + Alcohol ⇌ Ester + H₂O</div>
+        </div>
+        <div class="bio-card">
+          <h4>ب) تفاعلات الأكسدة (الاختبار الأفضل في الامتحانات):</h4>
+          <p>تتأكسد الكحولات بواسطة برمنجنات البوتاسيوم البنفسجية أو ثاني كروميات البوتاسيوم البرتقالية:</p>
+          <ul>
+            <li><strong>الكحول الأولي:</strong> يتأكسد على خطوتين إلى ألدهيد ثم إلى حمض كربوكسيلي.</li>
+            <li><strong>الكحول الثانوي:</strong> يتأكسد على خطوة واحدة وأعطى كيتون.</li>
+            <li><strong>الكحول الثالثي:</strong> لا يتأكسد في الظروف العادية لعدم وجود هيدروجين مرتبط بذرة الكربون الحاملة لـ (−OH).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>📌 الفينولات (Phenols) بالتفصيل</h3>
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>🌿 1. تعريف الفينولات</h4>
+          <p>الفينول (المعروف قديماً بـ "حمض الكربوليك") هو الكحولات لكن الكحولات لكن الفينول مجموعة الهيدروكسيل (−OH) مرتبطة مباشرة بـ حلقة بنزين أروماتية.</p>
+          <div class="formula-box" style="font-size:14px;">الفينول: C₆H₅OH</div>
+          <p><strong>الشكل:</strong> حلقة بنزين "شابها" في مجموعة (−OH).</p>
+        </div>
+        <div class="bio-card">
+          <h4>🏭 2. تحضير الفينول</h4>
+          <ol>
+            <li><strong>الانصهار القلوي لقطران الفحم:</strong> بتسخين الكلوروبنزين مع الصودا الكاوية (NaOH) عند ظروف قوية جداً (300°C وضغط 300 ضغط جوي).</li>
+            <li><strong>انتزاع التوصيل الكبريتي:</strong> تفاعل البنزين سلفونيك مع بخار الماء.</li>
+          </ol>
+          <div class="formula-box" style="font-size:13px;">C₆H₅Cl + NaOH → C₆H₅OH + NaCl (300°C/300atm)</div>
+        </div>
+      </div>
+
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>3. الخواص الكيميائية (تفاعلات الفينول)</h4>
+          <p>هنا تظهر الشخصية القوية للفينول مقارنة بالكحول.</p>
+          <p>الفينول أقوى حامضية من الكحول. السبب: أن حلقة البنزين تسحب الإلكترونات من الكربون التي تسحب الإلكترونات من (ذرة O) التي تسحبها من (H)، مما يجعل إزاحة (H) يسيراً.</p>
+          <ul>
+            <li><strong>أ) يتفاعل الفينول مع القلويات مثل NaOH:</strong> يعطي فينوكسيد الصوديوم (الملح)، بينما لا يتفاعل الكحول مع NaOH.</li>
+            <li><strong>ب) تفاعل النيترة (تكوين الفينوليتات المتفرقة):</strong> عند معالجة الفينول بخليط النيترة (HNO₃ + H₂SO₄)، يحدث استبدال 3 ذرات هيدروجين لتكوين 2,4,6-ثلاثي نيتروفينول (البيكريك) مشهور وأيضاً كمادة متفجرة وكصبغة صفراء.</li>
+            <li><strong>ج) التفاعل مع الفورمالدهيد (تكوين الباكليت):</strong> يتفاعل الفينول مع الفورمالدهيد مرتبطاً في وجود حمض أو قاعدة (مادة حيث تُستخدم في صناعة الطيار والأدوات الكهربائية).</li>
+          </ul>
+        </div>
+        <div class="bio-card">
+          <h4>4. الكشف عن الفينول (تجارب العمل)</h4>
+          <p>هذه أهم تجارب جليلة في "الأسئلة":</p>
+          <ul>
+            <li><strong>1. محلول كلوريد الحديد III (FeCl₃):</strong> يكون لون بنفسجي/أرجواني.</li>
+            <li><strong>2. ماء البروم (Br₂/H₂O):</strong> يكون راسب أبيض.</li>
+          </ul>
+          <h4>5. الأهمية الاقتصادية</h4>
+          <ul>
+            <li>مادة أولية لصناعة الخدمات الحديثة والبلاستيك.</li>
+            <li>صناعة الأصباغ والعطور والمبيدات.</li>
+            <li>إنتاج حمض السالسيليك (المستخدم لاحقاً في الأسبرين).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>📌 الأحماض الكربوكسيلية (Carboxylic Acids)</h3>
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>🧪 1. تعريف مجموعة الكربوكسيل</h4>
+          <p>مجموعة الكربوكسيل هي "مزيج" بين مجموعتين:</p>
+          <ul>
+            <li>مجموعة كربونيل (C = O).</li>
+            <li>مجموعة هيدروكسيل (−OH).</li>
+          </ul>
+          <p>وهذا المزيج تعطيها قدرة فريدة تجعلها أقوى من الكحولات والفينولات في حامضيتها على الأحماض الكربوكسيلية.</p>
+        </div>
+        <div class="bio-card">
+          <h4>📊 2. تصنيف الأحماض الكربوكسيلية</h4>
+          <p>تقسم حسب السلسلة الكربونية بها:</p>
+          <ul>
+            <li><strong>أحماض ألفاتية: (−COOH)</strong> مرتبطة بسلسلة كربونية مفتوحة (مثل حمض الفورميك HCOOH وحمض الخليل CH₃COOH).</li>
+            <li><strong>أحماض أروماتية: (−COOH)</strong> مرتبطة مباشرة بحلقة بنزين (مثل حمض البنزويك C₆H₅COOH).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4>3. الخواص الفيزيائية (لماذا هي مميزة؟)</h4>
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>💧 الذوبانية</h4>
+          <p>الأحماض الأولى تذوب تماماً في الماء بسبب تكوين روابط هيدروجينية مع جزيئات الماء.</p>
+        </div>
+        <div class="bio-card">
+          <h4>🌡️ درجة الغليان</h4>
+          <p>درجة غليان الأحماض على علي من الكحولات المساوية لها في عدد الكربون الواحد. السبب: لأن الحمض بينما يمكن جزئين من حمض واحد أن يكونا جزيئاً من نوعه، بينما الكحول يكون رابطة هيدروجينية فقط واحدة.</p>
+        </div>
+      </div>
+
+      <h4>4. الخواص الكيميائية (التفاعلات):</h4>
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>أ) تفاعلات خاصة بمجموعة الهيدروكسيل (الحامضية):</h4>
+          <ul>
+            <li><strong>تتفاعل مع الفلزات:</strong> يطلق هيدروجين ويكون أملاح.</li>
+            <li><strong>كشف الفاعلية:</strong> عند إضافة بيكربونات الصوديوم لها، يحدث فوران وتصاعد غاز CO₂ الذي يعكر ماء الجير.</li>
+          </ul>
+        </div>
+        <div class="bio-card">
+          <h4>ب) تفاعلات خاصة بمجموعة الهيدروكسيل (تكوين الإستر):</h4>
+          <ul>
+            <li>تتفاعل الحمض مع الكحول يعطي إستر + ماء.</li>
+          </ul>
+          <div class="formula-box" style="font-size:13px;">R-COOH + R'-OH ⇌ R-COOR' + H₂O</div>
+        </div>
+        <div class="bio-card">
+          <h4>ج) تفاعلات خاصة بمجموعة الكربوكسيل (الاختزال):</h4>
+          <ul>
+            <li>يمكن اختزال الأحماض الكربوكسيلية بواسطة الهيدروجين في وجود عامل حفاز ثابت عند 200°C لتعود وتصبح كحولات أولية. (عكس عملية الأكسدة تماماً)</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4>5. الأحماض في حياتنا (أمثلة عامة)</h4>
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>🍋 أمثلة</h4>
+          <ul>
+            <li><strong>حمض الفورميك (الميثيل):</strong> يفرزه النمل الأحمر للدفاع عن نفسه.</li>
+            <li><strong>حمض الأسيتيك (الخليل):</strong> الخل الذي تستخدمه في البيت.</li>
+            <li><strong>حمض البنزويك:</strong> يستخدم كمادة حافظة للأغذية.</li>
+            <li><strong>حمض الستريك:</strong> موجود في الموالح (ليمون وبرتقال).</li>
+            <li><strong>حمض اللاكتيك:</strong> يتراكم في العضلات ويكون في السبب ما يسبب "الإجهاد العضلي".</li>
+            <li><strong>حمض الكربوكسيليك:</strong> هو فيتامين (C).</li>
+            <li><strong>الأحماض الأمينية:</strong> هي في الأحماض التي تبني البروتينات في جسمنا.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>📌 الإسترات (Esters) بالتفصيل</h3>
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>🌸 1. تكوين الإسترات (القسطرة)</h4>
+          <p>تنتج الإسترات من تفاعل حمض كربوكسيلي مع كحول.</p>
+          <div class="formula-box" style="font-size:14px;">حمض + كحول ⇌ إستر + ماء</div>
+          <p><strong>ملاحظة هامة:</strong> في هذا التفاعل، تخرج مجموعة الهيدروكسيل (−OH) من الحمض والهيدروجين (H) من الكحول لتكوين الماء.</p>
+        </div>
+        <div class="bio-card">
+          <h4>2. تسمية الإسترات</h4>
+          <p>تسمية الإستر تعتمد على جزئين:</p>
+          <ul>
+            <li><strong>1. الشق الحامضي:</strong> خذ اسم الحمض وستبدل خاتمة "-يك" بـ "-ات".</li>
+            <li><strong>2. الشق الكحولي:</strong> خذ اسم مجموعة الألكيل من الكحول.</li>
+            <li><strong>مثال:</strong> تفاعل "إيثانويك" مع كحول يعطي "ميثيل إيثانوات" (أو أسيتات الميثيل) مع كحول "ميثيل".</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>3. الخواص الكيميائية (تفاعلات التحلل)</h4>
+          <p>الإستر مركب يمكن تفكيكه مرة أخرى بـ 3 طرق:</p>
+          <ul>
+            <li><strong>تحلل مائي حامضي:</strong> تسخين الإستر مع الحمض (حمض + كحول) ← عكس القسطرة.</li>
+            <li><strong>تحلل مائي قاعدي (التصبن):</strong> تسخين الإستر مع قاعدة قوية (NaOH) يعطي ملح الحمض (الصابون) + كحول.</li>
+            <li><strong>تحلل نشادري:</strong> تفاعل الإستر مع الأمونيا (NH₃) يعطي الحمض الأميدي + كحول.</li>
+          </ul>
+        </div>
+        <div class="bio-card">
+          <h4>4. الإسترات في حياتنا (أهم 3 تطبيقات)</h4>
+          <h4>أ) الإسترات كروائح وذكاء:</h4>
+          <p>تمتاز الإسترات بروائح ذكية، وتستخدم في صناعة العطور ومكسبات الطعم والرائحة في الصناعات الغذائية.</p>
+          <h4>ب) الزيوت والدهون (Polyesters):</h4>
+          <p>الزيوت والدهون هي إسترات ناتجة من تفاعل الجلسيرول (كحول ثلاثي) مع <strong>أحماض دهنية عالية</strong>.</p>
+          <ul>
+            <li>عند تسخينها مع الصودا الكاوية: تتفكك إلى صابون + جلسيرول.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h4>ج) الإسترات كألياف الداكرون:</h4>
+          <p>تفاعل حمض "التيرفثاليك" مع "إيثيلين جلايكول" (كحول ثنائي) ينتج بوليمر مشهور يُستخدم في صناعة ضمانات القلب الصناعية وشرايين القلب الفالغة.</p>
+        </div>
+        <div class="bio-card">
+          <h4>د) الإسترات كالأسبرين (ومضادات المرض):</h4>
+          <p>هنا نستخدم حمض السالسيليك مع الأسيتيك (نوعي من الإسترات):</p>
+          <ul>
+            <li><strong>1. زيت المرفق:</strong> يتتج من تفاعل حمض السالسيليك مع الميثانول (يُستخدم كدهان مضاد للروماتيزم).</li>
+            <li><strong>2. الأسبرين:</strong> يتتج من تفاعل حمض السالسيليك مع "حمض الخليل"، ويمنع تجلط الدم وخفض الحرارة، ومنع لاختلاط الصفائح الدموية والأوردة والشرايين الدقيقة القلب الفالغة.</li>
+          </ul>
+          <p><strong>نصيحة كيميائية:</strong> تنصح بطحن الأسبرين أو أخذه مع الماء القليل لتقليل تأثيره الحامضي القوي على الغشاء المخاطي المعدة.</p>
+        </div>
+      </div>
+
+      <div class="ztona-box">
+        <strong>⚗️ زتونة المجموعات الوظيفية (حفظ سريع):</strong><br>
+        • الكحولات (−OH): أولي → ألدهيد → حمض. ثانوي → كيتون. ثالثي → لا يتأكسد عادياً.<br>
+        • الفينولات (C₆H₅OH): FeCl₃ = بنفسجي. ماء البروم = راسب أبيض. يتفاعل مع NaOH (الكحول لا يتفاعل).<br>
+        • الأحماض (−COOH): البيكربونات = CO₂ فوراني. + كحول = إستر. + قاعدة = ملح + ماء.<br>
+        • الإسترات (−COOR): تنتج من (حمض + كحول). التصبن = إستر + NaOH → صابون + كحول.<br>
+        • الأسبرين = حمض السالسيليك + حمض الخليل. الداكرون = حمض تيرفثاليك + إيثيلين جلايكول.<br>
+        • التسمية: اسم الشق الكحولي + "ات" + اسم الشق الحامضي.
+      </div>
+
+      <div class="quiz-section">
+        <h3>📋 اختبر نفسك – المجموعات الوظيفية (10 أسئلة)</h3>
+        <div id="quiz4"></div>
+        <button class="dark-toggle" id="checkQuiz4" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+        <div id="quiz4Feedback" class="quiz-feedback"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="footer-main">
+    <div class="footer-inner">
+      <span class="footer-brand-name">『 ÄḶ.ḊЁḶṚ 』<br> & <br> 『 Ḷ.Ö.Ṛ.Ḋ 』</span>
+      <div class="footer-tagline">مرجع الكيمياء العضوية · المنهج المصري 2026</div>
+      <div class="footer-divider"></div>
+      <div class="footer-buttons">
+        <a href="https://wa.me/+201557326736?text=ازيك+يا+『 ÄḶ.ḊЁḶṚ 』+كونت+عايز/ه+حاجه+عن+التطبيق" target="_blank" class="footer-btn">تواصل مع 『 ÄḶ.ḊЁḶṚ 』 واتساب 📨</a><br>
+        <a href="https://t.me/al_delr_2" target="_blank" class="footer-btn">واصل مع 『 ÄḶ.ḊЁḶṚ 』 تيليجرام 📩</a>
+      </div>
+      <br>
+      <hr>
+      <br>
+      <div class="footer-buttons">
+        <a href="https://wa.me/+201221143060?text=ازيك+يا+『 Ḷ.Ö.Ṛ.Ḋ 』+كونت+عايز/ه+حاجه+عن+التطبيق+او+الويب+سايد+بتاع+المواد" target="_blank" class="footer-btn">تواصل مع 『 Ḷ.Ö.Ṛ.Ḋ 』واتساب 📨</a><br>
+        <a href="https://t.me/hkrroy" target="_blank" class="footer-btn">واصل مع 『 Ḷ.Ö.Ṛ.Ḋ 』تيليجرام 📩</a>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-copy">جميع الحقوق محفوظة © 2026 لـ <span style="color:#fbbf24;">『 ÄḶ.ḊЁḶṚ 』& 『 Ḷ.Ö.Ṛ.Ḋ 』</span><br>صُمم لمساعدة طلاب علمي علوم ·   ♥</div>
+    </div>
+    
+  <center>
+   <div><span style="color: greenyellow;">بالتوفيق لل جميع ♡<br>
+ 𝑮𝒐𝒐𝒅 𝒍𝒖𝒄𝒌 𝒕𝒐 𝒆𝒗𝒆𝒓𝒚𝒐
+ 𝒏𝒆 <span></cente>
+  </footer>
+
+<script>
+(function(){
+  // Dark Mode
+  const darkToggle = document.getElementById('darkModeToggle');
+  if (darkToggle) darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    darkToggle.innerHTML = document.body.classList.contains('dark') ? '☀️ وضع نهاري' : '🌙 وضع ليلي';
+  });
+
+  // Progress Bar
+  window.addEventListener('scroll', () => {
+    const winScroll = document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - window.innerHeight;
+    const progressBar = document.getElementById('progressBar');
+    if (progressBar) progressBar.style.width = (winScroll / height) * 100 + '%';
+  });
+
+  // Search
+  const searchInput = document.getElementById('searchInput');
+  const searchBtn = document.getElementById('searchBtn');
+  const resultsDiv = document.getElementById('searchResults');
+  function performSearch() {
+    const term = searchInput.value.trim();
+    if (resultsDiv) { resultsDiv.innerHTML = ''; resultsDiv.style.display = 'none'; }
+    if (!term) return;
+    document.querySelectorAll('.highlight').forEach(el => {
+      const parent = el.parentNode;
+      parent.replaceChild(document.createTextNode(el.textContent), el);
+      parent.normalize();
+    });
+    const container = document.querySelector('.container');
+    if (!container) return;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    const matches = [];
+    nodes.forEach(node => {
+      if (node.parentElement.tagName === 'SCRIPT' || node.parentElement.classList?.contains('highlight')) return;
+      const regex = new RegExp(`(${term})`, 'gi');
+      if (regex.test(node.textContent)) {
+        const span = document.createElement('span');
+        span.innerHTML = node.textContent.replace(regex, `<mark class="highlight" style="background:#f59e0b;color:#000;border-radius:4px;padding:0 2px;">$1</mark>`);
+        node.parentNode.replaceChild(span, node);
+        const section = span.closest('.chapter, .bio-card, p');
+        if (section && !matches.includes(section)) matches.push(section);
+      }
+    });
+    if (matches.length && resultsDiv) {
+      resultsDiv.style.display = 'block';
+      matches.slice(0, 8).forEach((sec, idx) => {
+        const li = document.createElement('li');
+        li.textContent = (sec.classList.contains('chapter') ? sec.querySelector('h2')?.textContent : sec.textContent.slice(0, 60)) || `نتيجة ${idx+1}`;
+        li.addEventListener('click', () => { sec.scrollIntoView({ behavior: 'smooth', block: 'center' }); resultsDiv.style.display = 'none'; });
+        resultsDiv.appendChild(li);
+      });
+    }
+  }
+  if (searchBtn) { searchBtn.addEventListener('click', performSearch); searchInput.addEventListener('keypress', e => { if (e.key === 'Enter') performSearch(); }); }
+
+  // Quiz Helper
+  function buildQuiz(containerId, questions) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    let html = '';
+    questions.forEach((item, qi) => {
+      html += `<div class="quiz-question">${qi+1}. ${item.q}</div><div class="quiz-options">`;
+      item.options.forEach((opt, oi) => {
+        html += `<label><input type="radio" name="${containerId}_${qi}" value="${oi}"> ${opt}</label>`;
+      });
+      html += `</div>`;
+    });
+    container.innerHTML = html;
+  }
+  function checkQuiz(questions, containerId, feedbackId) {
+    let score = 0;
+    questions.forEach((item, qi) => {
+      const selected = document.querySelector(`input[name="${containerId}_${qi}"]:checked`);
+      if (selected && parseInt(selected.value) === item.correct) score++;
+    });
+    const feedback = document.getElementById(feedbackId);
+    if (feedback) {
+      feedback.textContent = `نتيجتك: ${score} / ${questions.length}`;
+      if (score === questions.length) feedback.textContent += ' 🏆 ممتاز!';
+      else if (score >= questions.length * 0.7) feedback.textContent += ' 👍 جيد جداً!';
+      else feedback.textContent += ' 📚 راجع المادة مرة ثانية.';
+    }
+  }
+
+  // Quiz 0: ذرة الكربون
+  const q0 = [
+    {q:'كم عدد الروابط التي يكونها الكربون دائماً لكي يستقر؟', options:['2','3','4','6'], correct:2},
+    {q:'الرابطة الثلاثية تتكون من:', options:['ثلاث روابط σ','رابطة σ واحدة ورابطتين π','رابطتان σ ورابطة π','ثلاث روابط π'], correct:1},
+    {q:'المركبات "المشبعة" هي تلك التي تحتوي على:', options:['روابط ثنائية فقط','روابط ثلاثية فقط','روابط أحادية فقط (σ)','روابط ثنائية وثلاثية'], correct:2},
+    {q:'قدرة الكربون على الارتباط بذرات كربون أخرى لتكوين سلاسل تسمى:', options:['التكافؤ الرباعي','Catenation','البلمرة','الهدرجة'], correct:1},
+    {q:'الشكل الهندسي لمركب يحتوي على كربون برابطة ثنائية يكون:', options:['هرمياً','مستطيلاً','مسطحاً','خطياً'], correct:2}
+  ];
+  buildQuiz('quiz0', q0);
+  document.getElementById('checkQuiz0')?.addEventListener('click', () => checkQuiz(q0, 'quiz0', 'quiz0Feedback'));
+
+  // Quiz 1: الهيدروكربونات
+  const q1 = [
+    {q:'الصيغة العامة للألكانات هي:', options:['CₙH₂ₙ','CₙH₂ₙ₊₂','CₙH₂ₙ₋₂','CₙH₂ₙ₋₄'], correct:1},
+    {q:'ما العامل المساعد في تفاعل الميثان مع الكلور (هلجنة الألكانات)؟', options:['حرارة','حمض الكبريتيك','الأشعة فوق البنفسجية (UV)','النيكل'], correct:2},
+    {q:'ينتج من تفاعل الإيثيلين مع الهيدروجين في وجود النيكل:', options:['الأسيتيلين','الإيثان','الإيثانول','البنزين'], correct:1},
+    {q:'اختفاء لون البروم الأحمر يدل على:', options:['وجود رابطة أحادية فقط','وجود رابطة π (ثنائية أو ثلاثية)','وجود مجموعة OH','وجود مجموعة COOH'], correct:1},
+    {q:'الأسيتيلين يُحضَّر في المختبر من:', options:['ميثان + كلور','CaC₂ + H₂O','C₂H₅OH + H₂SO₄','CH₃COONa + NaOH'], correct:1},
+    {q:'بولي إيثيلين (P.E) ينتج من بلمرة:', options:['الميثان','الإيثين (الإيثيلين)','الإيثاين (الأسيتيلين)','البنزين'], correct:1},
+    {q:'القانون العام للألكاينات هو:', options:['CₙH₂ₙ₊₂','CₙH₂ₙ','CₙH₂ₙ₋₂','CₙH₂ₙ₋₄'], correct:2},
+    {q:'تفاعل الإيثانول مع H₂SO₄ عند 180°C ينتج:', options:['الإيثان','الإيثاين','الإيثين (الإيثيلين)','حمض الخليل'], correct:2},
+    {q:'ما وظيفة الجير الحي (CaO) في تحضير الميثان؟', options:['يدخل في التفاعل كمادة متفاعلة','يعمل كعامل حفاز لخفض درجة انصهار الخليط','يُنتج الصوديوم اللازم للتفاعل','يمنع تكون المنتجات الجانبية'], correct:1},
+    {q:'اختبار بايير (Baeyer Test) يستخدم لـ:', options:['الكشف عن الكحولات','الكشف عن الروابط غير المشبعة ببرمنجنات البوتاسيوم البنفسجي','الكشف عن الكربونات','تحديد درجة انصهار مركب'], correct:1}
+  ];
+  buildQuiz('quiz1', q1);
+  document.getElementById('checkQuiz1')?.addEventListener('click', () => checkQuiz(q1, 'quiz1', 'quiz1Feedback'));
+
+  // Quiz 2: البنزين والحلقية
+  const q2 = [
+    {q:'الصيغة الجزيئية للبنزين هي:', options:['C₆H₁₂','C₆H₆','C₆H₁₄','C₅H₁₀'], correct:1},
+    {q:'البنزين يتفاعل بالاستبدال (بسهولة) بدلاً من الإضافة بسبب:', options:['ضعف روابطه','استقرار حلقته الأروماتية','وجود ذرات هيدروجين كثيرة','عدم وجود إلكترونات π'], correct:1},
+    {q:'تفاعل البنزين مع الكلور في وجود FeCl₃ (عامل حفاز) يعطي:', options:['كلوروهكسان','كلوروبنزين','هكساكلوروبنزين','بنزين هكساكلوريد'], correct:1},
+    {q:'مادة الـ TNT تُستخدم في صناعة:', options:['الأدوية','المتفجرات','البلاستيك','العطور'], correct:1},
+    {q:'يُستخدم حمض بنزين سلفونيك في صناعة:', options:['المنظفات الصناعية','الأسمدة','العطور','مضادات الحريق'], correct:0}
+  ];
+  buildQuiz('quiz2', q2);
+  document.getElementById('checkQuiz2')?.addEventListener('click', () => checkQuiz(q2, 'quiz2', 'quiz2Feedback'));
+
+  // Quiz 3: IUPAC
+  const q3 = [
+    {q:'البادئة "But" في نظام IUPAC تشير إلى وجود عدد ذرات كربون:', options:['3','4','5','6'], correct:1},
+    {q:'مركب اسمه "بروبين" يحتوي على:', options:['3 كربون ورابطة ثلاثية','3 كربون ورابطة ثنائية','3 كربون وروابط أحادية فقط','4 كربون ورابطة مزدوجة'], correct:1},
+    {q:'الصيغة الأولية تعريفها هو:', options:['الصيغة التي تبين الروابط','أبسط نسبة ذرية في المركب','الصيغة الفراغية للمركب','عدد الجزيئات في المول'], correct:1},
+    {q:'الخاتمة "-اين" في اسم مركب عضوي تدل على وجود:', options:['رابطة أحادية فقط','رابطة ثنائية','رابطة ثلاثية','حلقة بنزين'], correct:2},
+    {q:'مركبان لهما نفس الصيغة الجزيئية ولكن ترتيب ذراتهما مختلف يسميان:', options:['نظائر','أيزومرات','متآصلات','متشكلات'], correct:1}
+  ];
+  buildQuiz('quiz3', q3);
+  document.getElementById('checkQuiz3')?.addEventListener('click', () => checkQuiz(q3, 'quiz3', 'quiz3Feedback'));
+
+  // Quiz 4: المجموعات الوظيفية
+  const q4 = [
+    {q:'المجموعة الوظيفية للكحولات هي:', options:['−COOH','−CHO','−OH','−COOR'], correct:2},
+    {q:'كحول ثانوي عند أكسدته ينتج:', options:['ألدهيد','كيتون','حمض كربوكسيلي','إستر'], correct:1},
+    {q:'الكاشف الذي يعطي لوناً بنفسجياً مع الفينول هو:', options:['ماء البروم','كلوريد الحديد III (FeCl₃)','برمنجنات البوتاسيوم','حمض الكبريتيك'], correct:1},
+    {q:'يتفاعل الفينول مع NaOH لكن الكحول لا يتفاعل — لماذا؟', options:['الفينول حمض أقوى من الكحول','الكحول أقوى حامضية من الفينول','الفينول قاعدة والكحول حمض','كلاهما لا يتفاعل مع NaOH'], correct:0},
+    {q:'تنتج الإسترات من تفاعل:', options:['حمض مع قاعدة','حمض كربوكسيلي مع كحول','كحول مع كحول','ألدهيد مع كيتون'], correct:1},
+    {q:'التصبن هو تحلل الإستر بواسطة:', options:['الحمض','القاعدة (NaOH)','الماء وحده','الحرارة دون أي مادة إضافية'], correct:1},
+    {q:'حمض الفورميك (الميثانويك) موجود في:', options:['الليمون','النمل الأحمر','الخل','اللبن'], correct:1},
+    {q:'الأسبرين ينتج من تفاعل حمض السالسيليك مع:', options:['الإيثانول','حمض الخليل (الأسيتيك)','حمض البنزويك','الجلسيرول'], correct:1},
+    {q:'الزيوت والدهون هي بوليسترات ناتجة من تفاعل الجلسيرول مع:', options:['أحماض دهنية عالية','الكحول الإيثيلي','البنزين','أحماض معدنية'], correct:0},
+    {q:'مجموعة الكربوكسيل (−COOH) هي مزيج من:', options:['مجموعة أمينية ومجموعة هيدروكسيل','مجموعة كربونيل (C=O) ومجموعة هيدروكسيل (−OH)','مجموعتين هيدروكسيل','مجموعة كربونيل فقط'], correct:1}
+  ];
+  buildQuiz('quiz4', q4);
+  document.getElementById('checkQuiz4')?.addEventListener('click', () => checkQuiz(q4, 'quiz4', 'quiz4Feedback'));
+
+})();
+
+function playMySound(id) {
+  var audio = document.getElementById(id);
+  if (audio) { audio.currentTime = 0; audio.play(); }
+}
+</script>
+</body>
+</html>
